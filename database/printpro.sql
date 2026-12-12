@@ -2,13 +2,8 @@
 --  PrintPro — Complete Database Schema
 --  Engine : MySQL 8.0+
 --  Charset: utf8mb4
+--  Note   : Select your target database before importing.
 -- ============================================================
-
-CREATE DATABASE IF NOT EXISTS printpro
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE printpro;
 
 -- ============================================================
 -- 1. USERS
@@ -108,6 +103,7 @@ CREATE TABLE orders (
   print_spec_id        INT UNSIGNED      NULL,           -- FK → print_specs
 
   -- Product details
+  job_name             VARCHAR(255)      NULL,
   product_type         VARCHAR(80)   NOT NULL,           -- Brochure, Flyer, etc.
   quantity             INT UNSIGNED  NOT NULL DEFAULT 1,
   size_width           DECIMAL(6,2)      NULL,           -- inches
@@ -130,6 +126,11 @@ CREATE TABLE orders (
   progress_pct         TINYINT UNSIGNED NOT NULL DEFAULT 0,   -- 0-100
   due_date             DATE              NULL,
   notes                TEXT              NULL,
+  rejection_reason     TEXT              NULL,
+  artwork_file         VARCHAR(500)      NULL,
+  proof_file           VARCHAR(500)      NULL,
+  proof_requested_at   TIMESTAMP         NULL,
+  proof_reviewed_at    TIMESTAMP         NULL,
   created_at           TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at           TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 

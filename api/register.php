@@ -32,21 +32,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         // Derive username from email
-        $username = explode('@', $email)[0];
-
-        // Check if email OR username already exists
-        $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ? OR username = ?");
-        $stmt->execute([$email, $username]);
+        // Check if email already exists
+        $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+        $stmt->execute([$email]);
         if ($stmt->fetch()) {
-            echo json_encode(['success' => false, 'message' => 'This email or username is already registered. Please use a different one.']);
+            echo json_encode(['success' => false, 'message' => 'This email is already registered. Please use a different one.']);
             exit;
         }
 
-        // Hash the password and store it safely in both columns for compatibility
+        // Hash the password
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-        $stmt = $pdo->prepare("INSERT INTO users (name, username, email, password, password_hash, role, subscription_plan) VALUES (?, ?, ?, ?, ?, 'client', ?)");
-        $stmt->execute([$name, $username, $email, $passwordHash, $passwordHash, $plan]);
+        $stmt = $pdo->prepare("INSERT INTO users (name, email, password_hash, role, subscription_plan) VALUES (?, ?, ?, 'client', ?)");
+        $stmt->execute([$name, $email, $passwordHash, $plan]);
         $user_id = $pdo->lastInsertId();
 
         // Insert into clients table

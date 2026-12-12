@@ -6,6 +6,19 @@
 
 ---
 
+## Live Demo
+
+> **Live Site:** [printproshop.onlinewebshop.net](http://printproshop.onlinewebshop.net)
+
+Use the seeded demo accounts below to explore both portals without registering:
+
+| Role | Email | Password |
+|---|---|---|
+| **Admin** | `admin@printpro.com` | `admin123` |
+| **Client** | `ocean@example.com` | `client123` |
+
+---
+
 ## Key Features
 
 - **Role-Based Authentication & Account Management** — Session-based login, registration, profile updates, password changes, and token-based password reset flows for clients and administrators.

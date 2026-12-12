@@ -54,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($isValidPassword) {
         if ($needsRehash) {
             $newHash = password_hash($password, PASSWORD_DEFAULT);
-            $updateStmt = $pdo->prepare("UPDATE users SET password_hash = ?, password = ? WHERE id = ?");
-            $updateStmt->execute([$newHash, $newHash, $user['id']]);
+            $updateStmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+            $updateStmt->execute([$newHash, $user['id']]);
         }
 
         // Task: Check if account is suspended

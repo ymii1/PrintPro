@@ -1,9 +1,7 @@
 -- ============================================================
 --  PrintPro — Add Missing Tables (safe, non-destructive)
---  Run this in phpMyAdmin → SQL tab on the `printpro` database
+--  Select your target database before importing.
 -- ============================================================
-
-USE printpro;
 
 -- ============================================================
 -- 3. SUBSCRIPTIONS

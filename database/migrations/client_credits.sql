@@ -1,9 +1,7 @@
 -- ============================================================
 --  PrintPro — Client Credits System
---  Add this to the printpro database
+--  Select your target database before importing.
 -- ============================================================
-
-USE printpro;
 
 -- ============================================================
 -- CLIENT_CREDITS

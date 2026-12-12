@@ -48,8 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Update password (hash it!)
         $new_hash = password_hash($new_password, PASSWORD_DEFAULT);
-        $stmt = $pdo->prepare("UPDATE users SET password_hash = ?, password = ? WHERE id = ?");
-        $stmt->execute([$new_hash, $new_hash, $user_id]);
+        $stmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+        $stmt->execute([$new_hash, $user_id]);
 
         echo json_encode(['success' => true, 'message' => 'Password changed successfully']);
     } catch (PDOException $e) {

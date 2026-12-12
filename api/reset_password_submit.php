@@ -52,8 +52,8 @@ try {
     // 2. Hash and update password
     $newHash = password_hash($password, PASSWORD_DEFAULT);
 
-    $stmt = $pdo->prepare("UPDATE users SET password_hash = ?, password = ?, updated_at = NOW() WHERE email = ?");
-    $stmt->execute([$newHash, $newHash, $email]);
+    $stmt = $pdo->prepare("UPDATE users SET password_hash = ?, updated_at = NOW() WHERE email = ?");
+    $stmt->execute([$newHash, $email]);
 
     // 3. Delete the used token (Single-use security)
     $pdo->prepare("DELETE FROM password_reset_tokens WHERE email = ?")->execute([$email]);
