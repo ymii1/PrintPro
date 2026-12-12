@@ -2873,7 +2873,34 @@
                         </svg>
                     </button>
 
-                    <p style="text-align:center;font-size:.82rem;color:#6b7a99;margin-top:20px;margin-bottom:0;">
+                    <!-- Quick Demo Access -->
+                    <div style="margin-top:16px;padding-top:14px;border-top:1px solid #eef1f8;">
+                        <div style="text-align:center;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#8a98b3;margin-bottom:10px;">
+                            Quick Demo Access
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                            <button type="button" onclick="mFillDemo('client')" style="
+                                padding:9px 10px;border-radius:9px;
+                                border:1.5px solid #dce3f0;background:#f8fafd;
+                                color:#1a2340;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;
+                                cursor:pointer;transition:all .15s;
+                                display:flex;align-items:center;justify-content:center;gap:6px;
+                            " onmouseover="this.style.borderColor='#1d8cf8';this.style.background='#eef6ff'" onmouseout="this.style.borderColor='#dce3f0';this.style.background='#f8fafd'">
+                                <i class="bi bi-person-badge" style="color:#1d8cf8;"></i> Demo Client
+                            </button>
+                            <button type="button" onclick="mFillDemo('admin')" style="
+                                padding:9px 10px;border-radius:9px;
+                                border:1.5px solid #dce3f0;background:#f8fafd;
+                                color:#1a2340;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:600;
+                                cursor:pointer;transition:all .15s;
+                                display:flex;align-items:center;justify-content:center;gap:6px;
+                            " onmouseover="this.style.borderColor='#1d8cf8';this.style.background='#eef6ff'" onmouseout="this.style.borderColor='#dce3f0';this.style.background='#f8fafd'">
+                                <i class="bi bi-shield-check" style="color:#1d8cf8;"></i> Demo Admin
+                            </button>
+                        </div>
+                    </div>
+
+                    <p style="text-align:center;font-size:.82rem;color:#6b7a99;margin-top:16px;margin-bottom:0;">
                         Don't have an account? <a href="#" onclick="closeLoginModal();openRegisterModal();return false;"
                             style="color:#1d8cf8;font-weight:600;text-decoration:none;">Create an Account</a>
                     </p>
@@ -3324,6 +3351,19 @@
                 inp.placeholder = 'admin@printpro.com';
             }
             mClearErrors();
+        }
+
+        /* ── QUICK DEMO LOGIN ── */
+        function mFillDemo(role) {
+            mSwitchTab(role);
+            if (role === 'admin') {
+                document.getElementById('mEmail').value = 'admin@printpro.com';
+                document.getElementById('mPass').value = 'admin123';
+            } else {
+                document.getElementById('mEmail').value = 'ocean@example.com';
+                document.getElementById('mPass').value = 'client123';
+            }
+            document.getElementById('mLoginForm').requestSubmit();
         }
 
         /* ── TOGGLE PASSWORD ── */

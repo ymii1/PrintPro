@@ -305,15 +305,15 @@ CREATE TABLE notifications (
 -- ============================================================
 
 -- Admin user (password = admin123, bcrypt placeholder)
-INSERT INTO users (name, email, password_hash, role) VALUES
-  ('Alexander Wright', 'admin@printpro.com',  'admin123',   'admin'),
-  ('James Holloway',   'james@printpro.com',  'manager123', 'manager'),
-  ('Marcus Reid',      'marcus@printpro.com', 'operator123','operator'),
-  ('Natasha Brown',    'natasha@printpro.com','manager123', 'manager'),
-  ('Frank Castillo',   'frank@printpro.com',  'operator123',   'operator'),
+INSERT INTO users (name, email, password_hash, role, subscription_plan) VALUES
+  ('Alexander Wright', 'admin@printpro.com',  'admin123',   'admin',    'premium+'),
+  ('James Holloway',   'james@printpro.com',  'manager123', 'manager',  'premium+'),
+  ('Marcus Reid',      'marcus@printpro.com', 'operator123','operator', 'premium+'),
+  ('Natasha Brown',    'natasha@printpro.com','manager123', 'manager',  'premium+'),
+  ('Frank Castillo',   'frank@printpro.com',  'operator123','operator', 'premium+'),
   -- Client users
-  ('Ocean Santana',    'ocean@example.com',   'client123',   'client'),
-  ('TechStart Inc',    'billing@techstart.com','client123',   'client');
+  ('Ocean Santana',    'ocean@example.com',   'client123',  'client',   'premium'),
+  ('TechStart Inc',    'billing@techstart.com','client123', 'client',   'pro');
 
 -- Client profiles
 INSERT INTO clients (user_id, business_name, industry) VALUES
