@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPro Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <style>
+        :root {
+            --navy: #0d1b3e;
+            --sidebar: #0f2057;
+            --accent: #1d8cf8;
+            --accent2: #00c6ff;
+            --teal: #3ec6c6;
+            --danger: #f5365c;
+            --warning: #fb6340;
+            --success: #2dce89;
+            --purple: #7c4dff;
+            --border: #dde3f0;
+            --muted: #8898aa;
+            --off: #f4f6fb;
+            --dark-bg: #0a1628;
+            --dark-card: #111e40;
+            --dark-card2: #162048;
+        }
+
+        [data-theme="dark"] {
+            --navy: #e0e6ed;
+            --off: #0d1b3e;
+            --border: rgba(255, 255, 255, 0.08);
+            --dark-bg: #0a1628;
+            --dark-card: #111e40;
+            --dark-card2: #162048;
+            --muted: #8898aa;
+            --accent: #fb6340;
+        }
+
+        /* ── GLOBAL DARK MODE OVERRIDES ── */
+        html[data-theme="dark"] body {
+            background: var(--dark-bg) !important;
+            color: var(--navy) !important;
+        }
+
+        html[data-theme="dark"] .a-sidebar,
+        html[data-theme="dark"] .a-topbar,
+        html[data-theme="dark"] .card,
+        html[data-theme="dark"] .kpi-card,
+        html[data-theme="dark"] .chart-card,
+        html[data-theme="dark"] .orders-card,
+        html[data-theme="dark"] .notif-card,
+        html[data-theme="dark"] .actions-card,
+        html[data-theme="dark"] .users-card {
+            background: var(--dark-card) !important;
+            border-color: var(--border) !important;
+            color: var(--navy) !important;
+        }
+
+        html[data-theme="dark"] .a-content {
+            background: var(--dark-bg) !important;
+        }
+
+        html[data-theme="dark"] .a-nav-item:hover,
+        html[data-theme="dark"] .a-tab:hover {
+            background: rgba(255, 255, 255, 0.03) !important;
+            color: #fff !important;
+        }
+
+        html[data-theme="dark"] table th {
+            background: rgba(255, 255, 255, 0.02) !important;
+            color: var(--muted) !important;
+            border-bottom: 1px solid var(--border) !important;
+        }
+
+        html[data-theme="dark"] table td {
+            border-bottom: 1px solid var(--border) !important;
+            color: var(--navy) !important;
+        }
+
+        html[data-theme="dark"] .btn-light {
+            background: var(--dark-card2) !important;
+            border: 1px solid var(--border) !important;
+            color: #fff !important;
+        }
+
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] select,
+        html[data-theme="dark"] textarea {
+            background: var(--dark-card2) !important;
+            border-color: var(--border) !important;
+            color: #fff !important;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'DM Sans', sans-serif;
+            background: #f0f2f8;
+            transition: background 0.3s ease;
+        }
+
+        [data-theme="dark"] body {
+            background: var(--dark-bg);
+            color: #fff;
+        }
+
+        [data-theme="dark"] h1,
+        [data-theme="dark"] h2,
+        [data-theme="dark"] h3,
+        [data-theme="dark"] h4,
+        [data-theme="dark"] h5,
+        [data-theme="dark"] h6 {
+            color: #fff;
+        }
+
+        [data-theme="dark"] .text-muted {
+            color: #a0aec0 !important;
+        }
+
+        /* ── APP SHELL ── */
+        .a-app {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .a-sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #0f2057 0%, #0d1b3e 100%);
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .a-brand {
+            padding: 24px 24px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            color: #fff;
+        }
+
+        .a-brand img {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .a-brand-badge {
+            font-size: .65rem;
+            background: #1d8cf8;
+            color: #fff;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+        }
+
+        .a-nav {
+            padding: 10px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .a-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 24px;
+            font-size: .83rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .55);
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all .15s;
+        }
+
+        .a-nav-item i {
+            font-size: 1rem;
+            width: 18px;
+        }
+
+        .a-nav-item:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .a-nav-item.active {
+            color: #fff;
+            background: rgba(29, 140, 248, .18);
+            border-left-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .a-logout {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .a-logout a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .a-logout a:hover {
+            color: var(--danger);
+        }
+
+        .a-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .a-topbar {
+            height: 48px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .06);
+            position: relative;
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        .a-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .a-page {
+            display: none;
+        }
+
+        .a-page.active {
+            display: block;
+        }
+
+        /* ── COMPONENTS ── */
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .card {
+            background: var(--dark-card);
+            border-color: var(--border);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            transition: transform .2s, background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .kpi-val {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .kpi-lbl {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 1px;
+            font-weight: 500;
+        }
+
+        .table-responsive {
+            border-radius: 12px;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th {
+            padding: 8px 14px;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: .68rem;
+            letter-spacing: .05em;
+            background: var(--off);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #f0f2f8;
+            color: #344767;
+            vertical-align: middle;
+            font-size: .78rem;
+        }
+
+        .table-dark-themed {
+            background: transparent !important;
+        }
+
+        [data-theme="dark"] .table {
+            --bs-table-bg: transparent;
+            --bs-table-color: #cbd5e0;
+            --bs-table-border-color: var(--border);
+            color: #cbd5e0;
+        }
+
+        [data-theme="dark"] .table tr {
+            background: transparent !important;
+        }
+
+        [data-theme="dark"] .table tr:hover {
+            background: rgba(255, 255, 255, 0.02) !important;
+        }
+
+        [data-theme="dark"] .table-responsive {
+            background: transparent !important;
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: .65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .02em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge-success {
+            background: #2dce89 !important;
+            color: #fff !important;
+        }
+
+        .badge-warning {
+            background: #fb6340 !important;
+            color: #fff !important;
+        }
+
+        .badge-primary {
+            background: #1d8cf8 !important;
+            color: #fff !important;
+        }
+
+        .badge-danger {
+            background: #f5365c !important;
+            color: #fff !important;
+        }
+
+        [data-theme="dark"] .table td {
+            border-color: var(--border);
+            color: #cbd5e0;
+        }
+
+        [data-theme="dark"] .table th {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        [data-theme="dark"] .bg-white,
+        [data-theme="dark"] .bg-light,
+        [data-theme="dark"] .bg-white-subtle,
+        [data-theme="dark"] .bg-light-subtle {
+            background-color: var(--dark-card) !important;
+            color: #fff !important;
+        }
+
+        [data-theme="dark"] .card-header {
+            background-color: var(--dark-card) !important;
+            border-bottom: 1px solid var(--border) !important;
+            box-shadow: none !important;
+        }
+
+        [data-theme="dark"] .nav-tabs {
+            border-color: var(--border) !important;
+            background-color: transparent !important;
+        }
+
+        [data-theme="dark"] .nav-tabs .nav-link {
+            color: #a0aec0 !important;
+        }
+
+        [data-theme="dark"] .nav-tabs .nav-link.active {
+            background: transparent !important;
+            color: var(--accent) !important;
+            border-bottom: 2px solid var(--accent) !important;
+        }
+
+        [data-theme="dark"] .modal-content {
+            background-color: var(--dark-card) !important;
+            border: 1px solid var(--border) !important;
+            color: #fff !important;
+        }
+
+        [data-theme="dark"] .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        [data-theme="dark"] .shadow-sm {
+            box-shadow: none !important;
+        }
+
+        [data-theme="dark"] .nav-link {
+            color: #a0aec0 !important;
+        }
+
+        [data-theme="dark"] .nav-link:hover {
+            color: #fff !important;
+        }
+
+        /* Button Refinements */
+        .btn {
+            white-space: nowrap !important;
+            font-weight: 600 !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            height: auto !important;
+            width: auto !important;
+        }
+
+        .btn-sm {
+            padding: 8px 16px !important;
+            font-size: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            box-shadow: 0 4px 12px rgba(29, 140, 248, 0.2);
+        }
+
+        .btn-light {
+            background: #f1f3f5;
+            border: 1px solid #e9ecef;
+            color: #495057;
+        }
+
+        .btn-light:hover {
+            background: #e9ecef;
+        }
+
+        [data-theme="dark"] .btn-light {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #cbd5e0;
+        }
+
+        [data-theme="dark"] .btn-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .action-btn {
+            width: 34px !important;
+            height: 34px !important;
+            padding: 0 !important;
+            flex-shrink: 0;
+            border-radius: 8px;
+        }
+
+        [data-theme="dark"] .form-control {
+            background: var(--dark-card2);
+            border-color: var(--border);
+            color: #fff;
+        }
+
+        [data-theme="dark"] .form-control:focus {
+            background: var(--dark-card2);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        [data-theme="dark"] .btn-light {
+            background: rgba(255, 255, 255, 0.1);
+            border: 0;
+            color: #fff;
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: var(--dark-card);
+            border-color: var(--border);
+            color: #fff;
+        }
+
+        [data-theme="dark"] .modal-header,
+        [data-theme="dark"] .modal-footer {
+            border-color: var(--border);
+        }
+
+        [data-theme="dark"] label,
+        [data-theme="dark"] .form-label {
+            color: #cbd5e0;
+        }
+
+        [data-theme="dark"] .nav-tabs .nav-link:not(.active) {
+            color: #a0aec0 !important;
+        }
+
+        [data-theme="dark"] .table th {
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: #fff !important;
+        }
+
+        [data-theme="dark"] .table td {
+            color: #cbd5e0 !important;
+        }
+
+        [data-theme="dark"] ::placeholder {
+            color: rgba(255, 255, 255, 0.4) !important;
+        }
+
+        [data-theme="dark"] .text-muted {
+            color: #a0aec0 !important;
+        }
+
+        [data-theme="dark"] .small {
+            color: #a0aec0 !important;
+        }
+
+        .btn-sm {
+            width: 32px;
+            height: 32px;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 8px;
+        }
+
+        .btn-sm i {
+            font-size: 1rem;
+            line-height: 1;
+            margin: 0;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 6px;
+            background: var(--off);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .progress-bar-wrap {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .status-select {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: .75rem;
+            font-weight: 700;
+            border: 2px solid;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: 100px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .status-select:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-select option {
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 2px 0;
+        }
+
+        [data-theme="dark"] .status-select {
+            color: #fff !important;
+            background: var(--dark-card2) !important;
+        }
+
+        /* ── LOADING STATES ── */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f2f8 25%, #e0e6ed 50%, #f0f2f8 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 4px;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* ── TOAST ── */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1200px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .user-mgmt-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .a-sidebar {
+                position: fixed;
+                left: -260px;
+                height: 100vh;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.1);
+            }
+
+            .a-sidebar.show {
+                left: 0;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                backdrop-filter: blur(4px);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .a-topbar {
+                padding: 0 16px;
+            }
+
+            .a-content {
+                padding: 16px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .kpi-card {
+                padding: 16px;
+            }
+
+            .a-brand {
+                padding: 16px;
+            }
+
+            .btn:not(.action-btn):not(.btn-sm) {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .action-btn {
+                width: 34px !important;
+            }
+
+            /* Keep small */
+            .d-flex.gap-2 {
+                flex-wrap: wrap;
+            }
+
+            #orderSearch {
+                width: 100% !important;
+                margin-bottom: 10px;
+            }
+
+            /* ── MOBILE TAB FIXES ── */
+            .nav-tabs {
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                white-space: nowrap !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+                -ms-overflow-style: none !important;
+                position: relative !important;
+            }
+
+            .nav-tabs::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            .nav-tabs::after {
+                content: "← Swipe to see more tabs →";
+                position: absolute;
+                bottom: -20px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 0.6rem;
+                color: #6c757d;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+
+            .nav-tabs .nav-item {
+                flex-shrink: 0 !important;
+                display: inline-block !important;
+            }
+
+            .nav-tabs .nav-link {
+                font-size: 0.7rem !important;
+                padding: 8px 12px !important;
+                white-space: nowrap !important;
+            }
+
+
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+                }
+
+                50% {
+                    transform: scale(1.05);
+                    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+                }
+
+                100% {
+                    transform: scale(1);
+                    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="a-app">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+        <!-- Sidebar -->
+        <aside class="a-sidebar" id="sidebar">
+            <div class="a-brand">
+                <img src="assets/img/logo.png" alt="PrintPro">
+                <span class="a-brand-badge">Admin</span>
+            </div>
+            <nav class="a-nav">
+                <div class="a-nav-item active" onclick="showPage('dashboard')">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </div>
+                <div class="a-nav-item" onclick="showPage('orders')">
+                    <i class="bi bi-box-seam"></i> Orders
+                </div>
+                <div class="a-nav-item" onclick="showPage('users')">
+                    <i class="bi bi-people"></i> Users
+                </div>
+                <div class="a-nav-item" onclick="showPage('subscriptions')">
+                    <i class="bi bi-card-checklist"></i> Subscriptions
+                </div>
+                <div class="a-nav-item" onclick="showPage('specs')">
+                    <i class="bi bi-sliders"></i> Specifications
+                </div>
+                <div class="a-nav-item" onclick="showPage('settings')">
+                    <i class="bi bi-gear"></i> Settings
+                </div>
+                <div class="a-nav-item" onclick="showPage('analytics')">
+                    <i class="bi bi-bar-chart-line"></i> Analytics
+                </div>
+            </nav>
+            <div class="a-logout">
+                <a href="#" onclick="handleLogout(event)"><i class="bi bi-box-arrow-left"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="a-main">
+            <!-- Topbar -->
+            <header class="a-topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-light d-lg-none action-btn" onclick="toggleSidebar()">
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+                    <h5 class="m-0 fw-bold" id="pageTitle">Dashboard</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn border-0 p-0 text-muted fs-5" onclick="toggleTheme()">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                    </button>
+                    <div class="dropdown">
+                        <div class="d-flex align-items-center gap-2 cursor-pointer" data-bs-toggle="dropdown">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                style="width:34px; height:34px; font-size:.85rem; font-weight:700; line-height:1;"
+                                id="userAvatar">A</div>
+                            <div class="d-none d-sm-block">
+                                <div class="fw-bold" style="font-size:.8rem;" id="userName">Admin</div>
+                                <div class="text-muted" style="font-size:.7rem;">Admin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="a-content">
+                <!-- Dashboard Page -->
+                <div class="a-page active" id="page-dashboard">
+                    <div class="kpi-grid" id="dashboardKpis">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-currency-dollar"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Total Revenue</div>
+                                <div class="kpi-val" id="kpiRevenue">₱0.00</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-check-circle"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Completed</div>
+                                <div class="kpi-val" id="kpiCompleted">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-clock-history"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Pending</div>
+                                <div class="kpi-val" id="kpiPending">0</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-person-plus"></i></div>
+                            <div>
+                                <div class="kpi-lbl">New Users</div>
+                                <div class="kpi-val" id="kpiNewUsers">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h6 class="fw-bold m-0">Revenue Trends</h6>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle border-0"
+                                            type="button" data-bs-toggle="dropdown" id="revenueFilterBtn">
+                                            Last 6 Months
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0"
+                                            style="border-radius:12px;">
+                                            <li><a class="dropdown-item small fw-bold" href="#"
+                                                    onclick="updateRevenueChart('week', 'Last Week')">Last Week</a></li>
+                                            <li><a class="dropdown-item small fw-bold" href="#"
+                                                    onclick="updateRevenueChart('month', 'Last Month')">Last Month</a>
+                                            </li>
+                                            <li><a class="dropdown-item small fw-bold active" href="#"
+                                                    onclick="updateRevenueChart('6months', 'Last 6 Months')">Last 6
+                                                    Months</a></li>
+                                            <li><a class="dropdown-item small fw-bold" href="#"
+                                                    onclick="updateRevenueChart('year', 'Last Year')">Last Year</a></li>
+                                            <li><a class="dropdown-item small fw-bold" href="#"
+                                                    onclick="updateRevenueChart('all', 'All Time')">All Time</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div style="height: 300px;"><canvas id="revenueChart"></canvas></div>
+                            </div>
+                            <div class="card">
+                                <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold m-0">Recent Orders</h6>
+                                    <button class="btn btn-sm btn-link text-decoration-none p-0"
+                                        onclick="showPage('orders')">View All</button>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table" id="recentOrdersTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Client</th>
+                                                <th>Product</th>
+                                                <th>Status</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Dynamic Content -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card p-4">
+                                <h6 class="fw-bold mb-4">Status Distribution</h6>
+                                <div style="height: 250px;"><canvas id="statusChart"></canvas></div>
+                            </div>
+                            <div class="card p-4">
+                                <h6 class="fw-bold mb-3">Live Activity</h6>
+                                <div id="activityFeed">
+                                    <!-- Dynamic Content -->
+                                </div>
+                            </div>
+                            <div class="card p-4" style="border-left:4px solid #6c757d;">
+                                <h6 class="fw-bold mb-3" style="display:flex;align-items:center;gap:8px;">
+                                    <i class="bi bi-x-circle" style="color:#6c757d;"></i>
+                                    Cancelled / Rejected / Pending
+                                </h6>
+                                <div id="cancelledFeed">
+                                    <div style="text-align:center;padding:20px;color:var(--muted);font-size:.8rem;">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Page -->
+                <div class="a-page" id="page-orders">
+                    <div class="card border-0 shadow-sm overflow-hidden" style="border-radius:16px;">
+                        <div class="card-header bg-white border-bottom p-0">
+                            <ul class="nav nav-tabs border-0 px-4" id="orderTabs" role="tablist">
+                                <li class="nav-item">
+                                    <button class="nav-link active py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('All')">All Orders</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Proof Pending')">Proof Pending</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Prepress')">Prepress</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Printing')">Printing</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Finishing')">Finishing</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Shipping')">Shipping</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Delivered')">Delivered</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Cancellation Requested')">Cancellation Requested</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        onclick="filterOrdersByStatus('Cancelled/Rejected')">Cancelled</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="p-4 border-bottom d-flex justify-content-between align-items-center bg-light-subtle">
+                            <h6 class="fw-bold m-0" id="orderListTitle">All Orders</h6>
+                            <div class="d-flex gap-2">
+                                <input type="text" class="form-control form-control-sm" id="orderSearch"
+                                    placeholder="Search orders..." style="width:250px;"
+                                    oninput="searchOrders(this.value)">
+                                <button class="btn btn-primary btn-sm" onclick="loadOrders()"><i
+                                        class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="ordersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Client</th>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Progress</th>
+                                        <th>Status</th>
+                                        <th>Due Date</th>
+                                        <th>Amount</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="a-page" id="page-users">
+                    <div class="card border-0 shadow-sm overflow-hidden" style="border-radius:16px;">
+                        <!-- ── TOOLBAR / BULK ACTION BAR ── -->
+                        <div
+                            class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center bg-light-subtle gap-3">
+                            <h6 class="fw-bold m-0">User Management</h6>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <button class="btn btn-outline-danger btn-sm" id="bulkDeleteBtn" onclick="deleteSelectedUsers()" disabled
+                                    style="opacity:0.4;pointer-events:none;transition:all .2s;">
+                                    <i class="bi bi-trash3"></i> Delete Selected (<span id="bulkDeleteCount">0</span>)
+                                </button>
+                                <select class="form-select form-select-sm" id="userRoleFilter" style="width: 130px;"
+                                    onchange="filterAndSortUsers()">
+                                    <option value="all">All Roles</option>
+                                    <option value="client">Client</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                                <select class="form-select form-select-sm" id="userSortSelect" style="width: 165px;"
+                                    onchange="filterAndSortUsers()">
+                                    <option value="newest">Newest Joined</option>
+                                    <option value="oldest">Oldest Joined</option>
+                                    <option value="name_asc">Name (A-Z)</option>
+                                    <option value="name_desc">Name (Z-A)</option>
+                                    <option value="role_admin">Role (Admin first)</option>
+                                    <option value="role_client">Role (Client first)</option>
+                                </select>
+                                <input type="text" class="form-control form-control-sm" id="userSearchInput"
+                                    placeholder="Search name, email, role..." style="width:250px;"
+                                    oninput="filterAndSortUsers()">
+                                <button class="btn btn-primary btn-sm" onclick="loadUsers()" title="Refresh"><i
+                                        class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th style="width:40px;"><input type="checkbox" id="selectAllUsers" onchange="toggleSelectAll(this)"></th>
+                                        <th>User</th>
+                                        <th>Business</th>
+                                        <th>Role</th>
+                                        <th>Plan</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subscriptions Page -->
+                <div class="a-page" id="page-subscriptions">
+                    <div class="card">
+                        <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold m-0">Client Subscriptions</h6>
+                            <div class="d-flex gap-2">
+                                <input type="text" class="form-control form-control-sm" id="subSearch"
+                                    placeholder="Search client or business..." style="width:250px;"
+                                    oninput="searchSubscriptions(this.value)">
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="subsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Client</th>
+                                        <th>Email</th>
+                                        <th>Business</th>
+                                        <th>Plan</th>
+                                        <th>Monthly Credits</th>
+                                        <th>Status</th>
+                                        <th>Renews On</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specifications Page -->
+                <div class="a-page" id="page-specs">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="fw-bold m-0">Print Specifications</h6>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table" id="specsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Name</th>
+                                        <th>Price Modifier</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Page -->
+                <div class="a-page" id="page-analytics">
+                    <!-- Date range filter -->
+                    <div class="d-flex gap-2 mb-4 flex-wrap">
+                        <button class="btn btn-sm btn-primary" onclick="loadAnalytics('month')" id="aFilter-month">This
+                            Month</button>
+                        <button class="btn btn-sm btn-light" onclick="loadAnalytics('3months')"
+                            id="aFilter-3months">Last 3 Months</button>
+                        <button class="btn btn-sm btn-light" onclick="loadAnalytics('6months')"
+                            id="aFilter-6months">Last 6 Months</button>
+                        <button class="btn btn-sm btn-light" onclick="loadAnalytics('year')" id="aFilter-year">This
+                            Year</button>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid" id="analyticsKpis">
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-primary-subtle text-primary">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Total Orders</div>
+                                <div class="kpi-val" id="aKpiOrders">—</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-success-subtle text-success">
+                                <i class="bi bi-currency-dollar"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Total Revenue</div>
+                                <div class="kpi-val" id="aKpiRevenue">—</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-warning-subtle text-warning">
+                                <i class="bi bi-hourglass-split"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Pending Proofs</div>
+                                <div class="kpi-val" id="aKpiProofs">—</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon bg-info-subtle text-info">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <div>
+                                <div class="kpi-lbl">Active Clients</div>
+                                <div class="kpi-val" id="aKpiClients">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="card p-4">
+                                <h6 class="fw-bold mb-4">Orders by Print Category</h6>
+                                <div style="height:280px;">
+                                    <canvas id="categoryPieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="card p-4">
+                                <h6 class="fw-bold mb-4">Monthly Revenue</h6>
+                                <div style="height:280px;">
+                                    <canvas id="monthlyRevenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div class="a-page" id="page-settings">
+                    <div class="card border-0 shadow-sm overflow-hidden" style="border-radius:16px;">
+                        <div class="card-header bg-white border-bottom p-0">
+                            <ul class="nav nav-tabs border-0 px-4" id="settingsTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active py-3 border-0 fw-bold small text-uppercase"
+                                        id="account-tab" data-bs-toggle="tab" data-bs-target="#account" type="button"
+                                        role="tab">Account</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button"
+                                        role="tab">Security</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase"
+                                        id="business-tab" data-bs-toggle="tab" data-bs-target="#business" type="button"
+                                        role="tab">Business Profile</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link py-3 border-0 fw-bold small text-uppercase" id="system-tab"
+                                        data-bs-toggle="tab" data-bs-target="#system" type="button"
+                                        role="tab">System</button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="tab-content" id="settingsTabsContent">
+                                <!-- Account Tab -->
+                                <div class="tab-pane fade show active" id="account" role="tabpanel">
+                                    <form id="adminProfileForm" onsubmit="saveAdminProfile(event)">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Full Name</label>
+                                                <input type="text" class="form-control" name="name" id="setAdminName"
+                                                    required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Email Address</label>
+                                                <input type="email" class="form-control" name="email" id="setAdminEmail"
+                                                    required>
+                                            </div>
+                                            <div
+                                                class="col-12 mt-4 d-flex flex-column flex-sm-row justify-content-between gap-3">
+                                                <button type="submit" class="btn btn-primary px-4 fw-bold">Update
+                                                    Account</button>
+                                                <button type="button" class="btn btn-outline-danger px-4 fw-bold"
+                                                    onclick="handleLogout(event)">
+                                                    <i class="bi bi-box-arrow-left me-2"></i>Logout from Session
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <!-- System Tab -->
+                                <div class="tab-pane fade" id="system" role="tabpanel">
+                                    <form id="systemSettingsForm" onsubmit="saveSystemSettings(event)">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Site Name</label>
+                                                <input type="text" class="form-control" name="site_name"
+                                                    value="PrintPro" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Contact Email</label>
+                                                <input type="email" class="form-control" name="contact_email"
+                                                    value="admin@printpro.ph" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Currency Symbol</label>
+                                                <input type="text" class="form-control" name="currency_symbol" value="₱"
+                                                    required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small fw-bold">Default Theme</label>
+                                                <select class="form-select" name="default_theme">
+                                                    <option value="light">Light Mode</option>
+                                                    <option value="dark">Dark Mode</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12 mt-4">
+                                                <button type="submit" class="btn btn-primary px-4 fw-bold">Save System
+                                                    Settings</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <!-- Business Profile Tab -->
+                                <div class="tab-pane fade" id="business" role="tabpanel">
+                                    <form id="businessSettingsForm" onsubmit="saveBusinessSettings(event)">
+                                        <div class="row g-3">
+                                            <div class="col-md-12">
+                                                <label class="form-label small fw-bold">Business Name</label>
+                                                <input type="text" class="form-control" name="business_name"
+                                                    placeholder="PrintPro">
+                                            </div>
+                                            <div class="col-md-12">
+                                                <label class="form-label small fw-bold">Industry</label>
+                                                <input type="text" class="form-control" name="industry"
+                                                    placeholder="Printing">
+                                            </div>
+                                            <div class="col-12 mt-4">
+                                                <button type="submit" class="btn btn-primary px-4 fw-bold">Update
+                                                    Profile</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <!-- Security Tab -->
+                                <div class="tab-pane fade" id="security" role="tabpanel">
+                                    <form id="securitySettingsForm" onsubmit="saveSecuritySettings(event)">
+                                        <div class="row g-3" style="max-width: 400px;">
+                                            <div class="col-12">
+                                                <label class="form-label small fw-bold">Current Password</label>
+                                                <input type="password" class="form-control" name="current_password"
+                                                    required>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label small fw-bold">New Password</label>
+                                                <input type="password" class="form-control" name="new_password"
+                                                    required>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label small fw-bold">Confirm New Password</label>
+                                                <input type="password" class="form-control" name="confirm_password"
+                                                    required>
+                                            </div>
+                                            <div class="col-12 mt-4">
+                                                <button type="submit" class="btn btn-primary px-4 fw-bold">Change
+                                                    Password</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal fade" id="orderDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius:16px;">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="fw-bold m-0">Order Details <span id="detailOrderId" class="text-primary"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-7">
+                            <div class="mb-4">
+                                <h6 class="fw-bold small text-uppercase text-muted mb-3">Client Information</h6>
+                                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3">
+                                    <div class="rounded-circle bg-white shadow-sm d-flex align-items-center justify-content-center fw-bold text-primary"
+                                        style="width:45px; height:45px;">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold" id="detailClientName">Loading...</div>
+                                        <div class="text-muted small" id="detailBusiness">Loading...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold small text-uppercase text-muted mb-3">Specifications</h6>
+                                <div class="row g-2" id="detailSpecList">
+                                    <!-- Dynamic Specs -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="card border-0 bg-primary text-white p-4 h-100" style="border-radius:20px;">
+                                <h6 class="text-white-50 small text-uppercase fw-bold mb-4">Payment Summary</h6>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Product:</span>
+                                    <span class="fw-bold" id="detailProduct">Loading...</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Quantity:</span>
+                                    <span class="fw-bold" id="detailQuantity">0</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Status:</span>
+                                    <span class="badge bg-white text-primary rounded-pill small"
+                                        id="detailStatus">Loading...</span>
+                                </div>
+                                <div class="mt-auto pt-4 border-top border-white-50">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="h6 m-0">Total Amount</span>
+                                        <span class="h4 m-0 fw-bold" id="detailTotal">₱0.00</span>
+                                    </div>
+                                    <div class="small text-white-50 mt-2" id="detailDate">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="specModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius:16px;">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="fw-bold m-0" id="specModalTitle">Update Specification Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="specForm" onsubmit="handleSpecSubmit(event)">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="specId">
+                        <input type="hidden" id="specType">
+                        <input type="hidden" id="specName">
+                        <input type="hidden" id="specPrice">
+
+                        <div class="mb-4 p-3 bg-light-subtle rounded-3 border">
+                            <div class="small text-muted mb-1">Specification Details</div>
+                            <div class="fs-5 fw-bold text-white mb-2" id="displaySpecName">100lb Cover</div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle"
+                                    id="displaySpecType">Material (Paper)</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle"
+                                    id="displaySpecPrice">₱1.35</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Status</label>
+                            <select class="form-select form-select-lg" id="specActive">
+                                <option value="1">Available</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold" id="specSubmitBtn">Save
+                            Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="userEditModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius:16px;">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="fw-bold m-0">Edit User Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="userEditForm" onsubmit="handleUserUpdate(event)">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="editUserId">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Full Name</label>
+                            <input type="text" class="form-control" id="editUserName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Role</label>
+                            <select class="form-select" id="editUserRole" required>
+                                <option value="client">Client</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Status</label>
+                            <select class="form-select" id="editUserStatus" required>
+                                <option value="active">Active</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="editPlanRow">
+                            <label class="form-label small fw-bold">Subscription Plan</label>
+                            <select class="form-select" id="editUserPlan">
+                                <option value="">— No Change —</option>
+                                <option value="Pro">Pro (₱999/mo)</option>
+                                <option value="Premium">Premium (₱1,899/mo)</option>
+                                <option value="Premium+">Premium+ (₱2,199/mo)</option>
+                            </select>
+                            <div class="form-text">Only applies to client accounts.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Reject/Cancel Order Modal -->
+    <div class="modal fade" id="adminRejectModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius:16px;">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="fw-bold m-0">Reject / Cancel Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="adminRejectOrderId">
+                    <p class="text-muted small mb-3">Order <strong id="adminRejectOrderNum"></strong> — client will be
+                        refunded automatically.</p>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Reason</label>
+                        <select class="form-select mb-2" id="adminRejectReasonSelect"
+                            onchange="handleAdminRejectSelect(this)">
+                            <option value="">— Select a reason —</option>
+                            <option value="Artwork file does not meet print specifications">Artwork does not meet print
+                                specs</option>
+                            <option value="Incorrect file format submitted">Incorrect file format</option>
+                            <option value="Low resolution artwork">Low resolution artwork</option>
+                            <option value="Missing bleed or safe zone">Missing bleed or safe zone</option>
+                            <option value="Payment issue">Payment issue</option>
+                            <option value="Client requested cancellation">Client requested cancellation</option>
+                            <option value="Duplicate order">Duplicate order</option>
+                            <option value="Product temporarily unavailable">Product temporarily unavailable</option>
+                            <option value="Other">Other (type below)</option>
+                        </select>
+                        <textarea class="form-control" id="adminRejectReasonText" rows="3"
+                            placeholder="Add details or type a custom reason..."
+                            style="display:none; resize:vertical;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger px-4 fw-bold" onclick="submitAdminReject()">Reject &
+                        Refund</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Proof Upload Modal -->
+    <div class="modal fade" id="adminProofModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius:16px;">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="fw-bold m-0">Upload Print Proof</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="adminProofForm" onsubmit="handleAdminProofUpload(event)">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="adminProofOrderId">
+                        <div class="mb-3 bg-light p-3 rounded" style="font-size: .85rem;">
+                            <div><strong>Order #:</strong> <span id="adminProofOrderNum">PPR-000</span></div>
+                            <div><strong>Client:</strong> <span id="adminProofClientName">Client Name</span></div>
+                            <div><strong>Product:</strong> <span id="adminProofProduct">Flyers</span></div>
+                            <div><strong>Qty:</strong> <span id="adminProofQty">100</span></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Select Print Proof File (PDF, Images, AI, PSD up to
+                                500MB)</label>
+                            <input type="file" class="form-control" id="adminProofFileInput"
+                                accept=".pdf,.png,.jpg,.jpeg,.ai,.psd" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold" id="adminProofSubmitBtn">Upload
+                            Proof</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ══════════════════════════════════════════════════════
+        //  TEST: Verify file is loaded correctly
+        // ══════════════════════════════════════════════════════
+        console.log('🔧 PrintPro Admin Dashboard Loaded');
+
+        // ── Toast helper ──
+        function showToast(msg, type) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const colors = { success: '#2dce89', danger: '#f5365c', warning: '#fb6340', info: '#1d8cf8' };
+            const bg = colors[type] || '#344767';
+            const toast = document.createElement('div');
+            toast.style.cssText = `background:${bg};color:#fff;padding:10px 18px;border-radius:8px;font-size:.82rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.15);margin-bottom:8px;opacity:0;transform:translateY(-8px);transition:all 0.25s ease;`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            requestAnimationFrame(() => { toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; });
+            setTimeout(() => {
+                toast.style.opacity = '0'; toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Global State
+        const state = {
+            user: JSON.parse(sessionStorage.getItem('pp_user') || '{}'),
+            theme: localStorage.getItem('printpro-theme') || 'light',
+            charts: { status: null, revenue: null },
+            orders: [],
+            users: [],
+            specs: [],
+            subscriptions: []
+        };
+
+        // UI Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const userRole = (state.user.role || '').toLowerCase();
+            if (!state.user.id || (userRole !== 'admin' && userRole !== 'super_admin')) {
+                window.location.href = 'index.html#login';
+                return;
+            }
+
+            initTheme();
+            initCharts();
+            updateDashboardData();
+            loadOrders();
+            loadUsers();
+            loadSubscriptions();
+            loadSpecs();
+            loadAdminProfile();
+
+            document.getElementById('userAvatar').textContent = state.user.name ? state.user.name[0].toUpperCase() : 'A';
+            document.getElementById('userName').textContent = state.user.name || 'Admin';
+            const roleEl = document.querySelector('.text-muted[style*="font-size:.7rem"]');
+            if (roleEl) roleEl.textContent = state.user.role || 'Admin';
+
+            // Fill settings inputs
+            if (document.getElementById('setAdminName')) {
+                document.getElementById('setAdminName').value = state.user.name || '';
+                document.getElementById('setAdminEmail').value = state.user.email || '';
+            }
+        });
+
+        // Theme Toggle
+        function initTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            updateThemeIcon();
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('printpro-theme', state.theme);
+            document.documentElement.setAttribute('data-theme', state.theme);
+            updateThemeIcon();
+            if (state.charts.status) state.charts.status.update();
+            if (state.charts.revenue) state.charts.revenue.update();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('show');
+                overlay.classList.toggle('show');
+            }
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = state.theme === 'light' ? 'bi bi-moon-stars' : 'bi bi-sun';
+        }
+
+        async function handleLogout(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to log out?')) {
+                window.location.href = 'api/logout.php';
+            }
+        }
+
+        // Navigation
+        function showPage(id) {
+            const page = document.getElementById('page-' + id);
+            if (!page) return;
+
+            document.querySelectorAll('.a-page').forEach(p => p.classList.remove('active'));
+            page.classList.add('active');
+
+            document.querySelectorAll('.a-nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.a-nav-item').forEach(item => {
+                if (item.textContent.trim().toLowerCase() === id.toLowerCase()) {
+                    item.classList.add('active');
+                }
+            });
+
+            const titles = { dashboard: 'Dashboard', orders: 'All Orders', users: 'User Management', subscriptions: 'Subscriptions', specs: 'Specifications', settings: 'Settings', analytics: 'Analytics' };
+            const titleEl = document.getElementById('pageTitle');
+            if (titleEl) titleEl.textContent = titles[id] || id;
+
+            if (id === 'dashboard') updateDashboardData();
+            if (id === 'orders') loadOrders();
+            if (id === 'users') loadUsers();
+            if (id === 'subscriptions') loadSubscriptions();
+            if (id === 'specs') loadSpecs();
+            if (id === 'analytics') loadAnalytics('month');
+
+            if (window.innerWidth < 992) {
+                const sb = document.getElementById('sidebar');
+                if (sb && sb.classList.contains('show')) toggleSidebar();
+            }
+        }
+
+        // Charts
+        function initCharts() {
+            const statusCtx = document.getElementById('statusChart').getContext('2d');
+            state.charts.status = new Chart(statusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Prepress', 'Printing', 'Finishing', 'Delivered', 'Rejected', 'Cancelled'],
+                    datasets: [{
+                        data: [0, 0, 0, 0, 0, 0],
+                        backgroundColor: ['#fb6340', '#1171ef', '#7c4dff', '#2dce89', '#c82333', '#6c757d'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { maintainAspectRatio: false, cutout: '80%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { size: 10 } } } } }
+            });
+
+            const revCtx = document.getElementById('revenueChart').getContext('2d');
+            state.charts.revenue = new Chart(revCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [],
+                        borderColor: '#1d8cf8',
+                        backgroundColor: 'rgba(29, 140, 248, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } } }
+            });
+        }
+
+        async function updateDashboardData(period = '6months') {
+            try {
+                const res = await fetch(`api/get_dashboard_stats.php?period=${period}&_=${Date.now()}`);
+                const json = await res.json();
+                if (json.success) {
+                    const d = json.data;
+                    // Use stable IDs instead of positional querySelectorAll
+                    const kpiRev = document.getElementById('kpiRevenue');
+                    const kpiComp = document.getElementById('kpiCompleted');
+                    const kpiPend = document.getElementById('kpiPending');
+                    const kpiNew = document.getElementById('kpiNewUsers');
+                    if (kpiRev) kpiRev.textContent = '₱' + parseFloat(d.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2 });
+                    if (kpiComp) kpiComp.textContent = d.status_counts['Delivered'] || 0;
+                    if (kpiPend) kpiPend.textContent = (parseInt(d.status_counts['Prepress'] || 0)) + (parseInt(d.status_counts['Printing'] || 0)) + (parseInt(d.status_counts['Finishing'] || 0));
+                    if (kpiNew) kpiNew.textContent = d.new_users || 0;
+
+                    // Update Charts
+                    state.charts.status.data.datasets[0].data = [
+                        parseInt(d.status_counts['Prepress'] || 0),
+                        parseInt(d.status_counts['Printing'] || 0),
+                        parseInt(d.status_counts['Finishing'] || 0),
+                        parseInt(d.status_counts['Delivered'] || 0),
+                        parseInt(d.status_counts['Rejected'] || 0),
+                        parseInt(d.status_counts['Cancelled'] || 0)
+                    ];
+                    state.charts.status.update();
+
+                    if (d.revenue_chart) {
+                        state.charts.revenue.data.labels = d.revenue_chart.map(r => r.label);
+                        state.charts.revenue.data.datasets[0].data = d.revenue_chart.map(r => parseFloat(r.value) || 0);
+                        state.charts.revenue.update();
+                    }
+
+                    // Fix chart colors for dark mode
+                    if (state.theme === 'dark') {
+                        Chart.defaults.color = '#a0aec0';
+                        state.charts.revenue.options.scales.x.grid.color = 'rgba(255,255,255,0.05)';
+                        state.charts.revenue.options.scales.y.grid.color = 'rgba(255,255,255,0.05)';
+                    } else {
+                        Chart.defaults.color = '#666';
+                        state.charts.revenue.options.scales.x.grid.color = 'rgba(0,0,0,0.05)';
+                        state.charts.revenue.options.scales.y.grid.color = 'rgba(0,0,0,0.05)';
+                    }
+
+                    state.charts.revenue.update();
+                } else {
+                    showToast(json.message || 'Failed to load stats', 'danger');
+                }
+            } catch (e) {
+                console.error(e);
+                showToast('Network error loading dashboard stats', 'danger');
+            }
+        }
+
+        async function updateRevenueChart(period, label) {
+            const btn = document.getElementById('revenueFilterBtn');
+            btn.textContent = label;
+
+            // Highlight active dropdown item
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.textContent === label) item.classList.add('active');
+            });
+
+            await updateDashboardData(period);
+        }
+
+        async function loadOrders() {
+            try {
+                const res = await fetch('api/get_orders.php?_=' + Date.now());
+                const json = await res.json();
+                if (json.success) {
+                    // Sort orders: revision/cancellation requests at top, cancelled/rejected at bottom
+                    state.orders = json.data.sort((a, b) => {
+                        const aPending = a.status === 'Revision Requested' || a.status === 'Cancellation Requested';
+                        const bPending = b.status === 'Revision Requested' || b.status === 'Cancellation Requested';
+                        if (aPending && !bPending) return -1;
+                        if (bPending && !aPending) return 1;
+
+                        const aEnd = a.status === 'Cancelled' || a.status === 'Rejected';
+                        const bEnd = b.status === 'Cancelled' || b.status === 'Rejected';
+                        if (aEnd && !bEnd) return 1;
+                        if (bEnd && !aEnd) return -1;
+
+                        // Otherwise sort by created_at (newest first)
+                        return new Date(b.created_at) - new Date(a.created_at);
+                    });
+
+                    renderOrders();
+                    renderRecentOrders();
+                    renderActivityFeed();
+                    renderCancelledFeed();
+                } else {
+                    showToast(json.message || 'Failed to load orders', 'danger');
+                }
+            } catch (e) { showToast('Network error loading orders', 'danger'); }
+        }
+
+
+
+        function renderOrders(data = state.orders) {
+            const tbody = document.querySelector('#ordersTable tbody');
+            tbody.innerHTML = data.map(o => {
+                const progress = getProgress(o.status);
+                const sColor = getStatusColor(o.status);
+                const orderNum = o.order_number || ('PPR-' + String(o.id).padStart(3, '0'));
+
+                // Highlight rows based on status
+                let rowStyle = '';
+                if (o.status === 'Cancellation Requested') {
+                    rowStyle = 'style="background: rgba(255, 193, 7, 0.07); border-left: 4px solid #ffc107;"';
+                } else if (o.status === 'Cancelled') {
+                    rowStyle = 'style="background: rgba(108, 117, 125, 0.08); border-left: 4px solid #6c757d;"';
+                } else if (o.status === 'Rejected') {
+                    rowStyle = 'style="background: rgba(220, 53, 69, 0.07); border-left: 4px solid #c82333;"';
+                } else if (o.status === 'Proof Pending') {
+                    rowStyle = 'style="background: rgba(251, 99, 64, 0.05);"';
+                } else if (o.status === 'Proof Pending Review') {
+                    rowStyle = 'style="background: rgba(29, 140, 248, 0.03);"';
+                }
+
+                // Custom actions for proof files
+                let proofBtn = '';
+                if (o.status === 'Proof Pending') {
+                    proofBtn = `<button class="btn btn-warning action-btn text-white" style="background:var(--warning); border:none;" onclick="openAdminProofUploadModal(${o.id})" title="Upload Print Proof"><i class="bi bi-cloud-arrow-up"></i></button>`;
+                } else if (o.proof_file) {
+                    const proofPath = o.proof_file.replace(/^\.\.\//, '');
+                    proofBtn = `<a href="${proofPath}" target="_blank" class="btn btn-success action-btn text-white" style="background:#2dce89; border:none;" title="View Print Proof"><i class="bi bi-file-earmark-check"></i></a>`;
+                }
+
+                return `
+                    <tr ${rowStyle}>
+                        <td class="fw-bold">#${orderNum}</td>
+                        <td>${o.business_name || o.client_name || 'Walk-in'}</td>
+                        <td>${o.product_type || 'Custom'}</td>
+                        <td>${parseInt(o.quantity).toLocaleString()}</td>
+                        <td style="width:120px;">
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:${progress}%; background:${sColor};"></div>
+                            </div>
+                        </td>
+                        <td>
+                            ${o.status === 'Cancellation Requested'
+                        ? `<div>
+                                    <span class="badge-status" style="background:#fff3cd;color:#856404;border:1px solid #ffc107;font-size:.65rem;font-weight:800;padding:4px 10px;border-radius:6px;text-transform:uppercase;">Cancellation Requested</span>
+                                    ${o.rejection_reason ? `<div style="font-size:.65rem;color:#856404;margin-top:4px;max-width:160px;white-space:normal;line-height:1.3;" title="${o.rejection_reason}">⏳ Pending · ${o.rejection_reason.length > 40 ? o.rejection_reason.substring(0, 40) + '…' : o.rejection_reason}</div>` : ''}
+                                   </div>`
+                        : o.status === 'Cancelled' || o.status === 'Rejected'
+                        ? `<div>
+                                    <span class="badge-status" style="background:${o.status === 'Cancelled' ? '#8898aa20' : '#f8d7da'};color:${o.status === 'Cancelled' ? '#8898aa' : '#842029'};border:1px solid ${o.status === 'Cancelled' ? '#8898aa40' : '#f5c2c7'};font-size:.65rem;font-weight:800;padding:4px 10px;border-radius:6px;text-transform:uppercase;">${o.status}</span>
+                                    ${o.rejection_reason ? `<div style="font-size:.65rem;color:${o.status === 'Cancelled' ? '#8898aa' : '#842029'};margin-top:4px;max-width:160px;white-space:normal;line-height:1.3;" title="${o.rejection_reason}">↩ Refunded · ${o.rejection_reason.length > 40 ? o.rejection_reason.substring(0, 40) + '…' : o.rejection_reason}</div>` : ''}
+                                   </div>`
+                        : `<select class="status-select" style="color:${sColor}; border-color:${sColor}; background-color:${sColor}15; font-size: .73rem; padding: 2px 6px;" onchange="updateOrderStatus(${o.id}, this.value)">
+                                    ${['Proof Pending', 'Proof Pending Review', 'Prepress', 'Printing', 'Finishing', 'Shipping', 'Delivered', 'Reprint', 'Revision Requested', 'Cancellation Requested', 'Cancelled', 'Rejected'].map(s => {
+                            const optionColor = getStatusColor(s);
+                            return `<option value="${s}" ${o.status === s ? 'selected' : ''} style="background-color:${optionColor}20; color:${optionColor};">${s}</option>`;
+                        }).join('')}
+                                   </select>`
+                    }
+                        </td>
+                        <td class="text-muted small">${o.due_date ? new Date(o.due_date).toLocaleDateString() : '-'}</td>
+                        <td class="fw-bold">₱${parseFloat(o.total_amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-light action-btn" onclick="viewOrderDetails(${o.id})" title="View Details"><i class="bi bi-eye"></i></button>
+                                <a href="api/generate_ticket.php?order_id=${o.id}" target="_blank" class="btn btn-light action-btn" title="Job Ticket"><i class="bi bi-ticket-perforated"></i></a>
+                                ${proofBtn}
+                                ${o.status === 'Cancellation Requested'
+                                    ? `<button class="btn btn-success action-btn" onclick="approveCancellation(${o.id})" title="Approve Cancellation & Refund" style="background:#2dce89; border:none; color:#fff;"><i class="bi bi-check-circle"></i></button>
+                                       <button class="btn btn-secondary action-btn" onclick="denyCancellation(${o.id})" title="Deny Cancellation Request" style="background:#6c757d; border:none; color:#fff;"><i class="bi bi-x-lg"></i></button>`
+                                    : o.status !== 'Cancelled' ? `<button class="btn btn-danger action-btn" onclick="openAdminRejectModal(${o.id}, '${orderNum}')" title="Reject Order" style="background:#f5365c; border:none; color:#fff;"><i class="bi bi-x-circle"></i></button>` : ''
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="9" class="text-center p-5 text-muted">No orders found.</td></tr>';
+        }
+
+        function renderRecentOrders() {
+            const tbody = document.querySelector('#recentOrdersTable tbody');
+            tbody.innerHTML = state.orders.slice(0, 5).map(o => `
+                <tr>
+                    <td class="fw-bold">#ORD-${o.id}</td>
+                    <td>${o.business_name || o.client_name || 'Client'}</td>
+                    <td>${o.product_type || 'Job'}</td>
+                    <td><span class="badge-status" style="background:${getStatusColor(o.status)}20; color:${getStatusColor(o.status)}; border: 1px solid ${getStatusColor(o.status)}40;">${o.status}</span></td>
+                    <td class="fw-bold">₱${parseFloat(o.total_amount).toLocaleString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderActivityFeed() {
+            const feed = document.getElementById('activityFeed');
+            feed.innerHTML = state.orders.slice(0, 4).map(o => `
+                <div class="d-flex gap-3 mb-3 align-items-center">
+                    <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center" style="width:40px; height:40px; flex-shrink:0; font-size: 1.1rem;">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div>
+                        <div class="small fw-bold">Order #ORD-${o.id} placed</div>
+                        <div class="text-muted" style="font-size:.7rem;">By ${o.business_name || o.client_name} • ${timeAgo(o.created_at)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCancelledFeed() {
+            const feed = document.getElementById('cancelledFeed');
+            const items = state.orders.filter(o => o.status === 'Cancellation Requested' || o.status === 'Cancelled' || o.status === 'Rejected').slice(0, 5);
+            if (!items.length) {
+                feed.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);font-size:.8rem;">No cancelled, rejected, or pending cancellation orders.</div>';
+                return;
+            }
+            feed.innerHTML = items.map(o => {
+                let isPending, isRejected, borderColor, labelColor, bgColor;
+                if (o.status === 'Cancellation Requested') {
+                    isPending = true;
+                    borderColor = '#ffc107';
+                    labelColor = '#856404';
+                    bgColor = 'rgba(255,193,7,.06)';
+                } else {
+                    isPending = false;
+                    isRejected = o.status === 'Rejected';
+                    borderColor = isRejected ? '#c82333' : '#6c757d';
+                    labelColor = isRejected ? '#842029' : '#8898aa';
+                    bgColor = isRejected ? 'rgba(220,53,69,.04)' : 'rgba(108,117,125,.04)';
+                }
+                const orderNum = o.order_number || ('PPR-' + String(o.id).padStart(3, '0'));
+                return `
+                <div style="border-left:3px solid ${borderColor};background:${bgColor};border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:.78rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                        <strong style="color:${labelColor};">#${orderNum}</strong>
+                        <span style="color:${labelColor};font-weight:700;font-size:.65rem;text-transform:uppercase;">${o.status}</span>
+                    </div>
+                    <div style="color:var(--muted);margin-bottom:2px;">${o.business_name || o.client_name || 'Walk-in'} · ${o.product_type || 'Custom'}</div>
+                    <div style="color:${isPending ? '#856404' : '#842029'};font-weight:600;font-size:.72rem;margin-top:4px;padding:4px 8px;background:${isPending ? 'rgba(255,193,7,.1)' : 'rgba(132,34,41,.06)'};border-radius:4px;">${isPending ? '⏳' : '↩'} ${o.rejection_reason || 'No reason provided'}</div>
+                    <div style="color:var(--muted);font-size:.65rem;margin-top:4px;">${timeAgo(o.created_at)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        // ══════════════════════════════════════════════════════
+        //  SETTINGS FORM HANDLERS
+        // ══════════════════════════════════════════════════════
+        async function saveAdminProfile(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true; btn.textContent = 'Saving…';
+            const fd = new FormData(e.target);
+            fd.append('business_name', 'PrintPro Admin');
+            fd.append('industry', 'Printing');
+            try {
+                const res = await fetch('api/update_profile.php', { method: 'POST', body: fd });
+                const d = await res.json();
+                showToast(d.message, d.success ? 'success' : 'danger');
+                if (d.success) {
+                    const u = state.user;
+                    u.name = fd.get('name');
+                    u.email = fd.get('email');
+                    sessionStorage.setItem('pp_user', JSON.stringify(u));
+                }
+            } catch (_) { showToast('Network error', 'danger'); }
+            btn.disabled = false; btn.textContent = 'Update Account';
+        }
+
+        async function saveSystemSettings(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            fd.forEach((v, k) => localStorage.setItem('sys_' + k, v));
+            showToast('System settings saved locally.', 'success');
+        }
+
+        async function saveBusinessSettings(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true; btn.textContent = 'Saving…';
+            const fd = new FormData(e.target);
+            fd.append('name', state.user.name || 'Admin');
+            fd.append('email', state.user.email || '');
+            try {
+                const res = await fetch('api/update_profile.php', { method: 'POST', body: fd });
+                const d = await res.json();
+                showToast(d.message, d.success ? 'success' : 'danger');
+            } catch (_) { showToast('Network error', 'danger'); }
+            btn.disabled = false; btn.textContent = 'Update Profile';
+        }
+
+        async function saveSecuritySettings(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true; btn.textContent = 'Changing…';
+            const fd = new FormData(e.target);
+            const pw = fd.get('new_password');
+            const confirm = fd.get('confirm_password');
+            if (pw !== confirm) { showToast('New passwords do not match.', 'danger'); btn.disabled = false; btn.textContent = 'Change Password'; return; }
+            try {
+                const res = await fetch('api/change_password.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ current_password: fd.get('current_password'), new_password: pw })
+                });
+                const d = await res.json();
+                showToast(d.message, d.success ? 'success' : 'danger');
+                if (d.success) e.target.reset();
+            } catch (_) { showToast('Network error', 'danger'); }
+            btn.disabled = false; btn.textContent = 'Change Password';
+        }
+
+        function loadAdminProfile() {
+            const u = state.user;
+            const nameEl = document.getElementById('setAdminName');
+            const emailEl = document.getElementById('setAdminEmail');
+            if (nameEl && u.name) nameEl.value = u.name;
+            if (emailEl && u.email) emailEl.value = u.email;
+        }
+
+        function filterOrdersByStatus(status) {
+            console.log('🔍 Filtering by status:', status);
+
+            document.querySelectorAll('#orderTabs .nav-link').forEach(btn => {
+                btn.classList.remove('active');
+                const btnText = btn.textContent.trim();
+                const onclickAttr = btn.getAttribute('onclick') || '';
+                if (status === 'All' && btnText === 'All Orders') btn.classList.add('active');
+                else if (btnText === status || btnText.includes(status) || onclickAttr.includes(status)) btn.classList.add('active');
+            });
+
+            let filtered;
+            if (status === 'All') {
+                // For "All Orders", show all but keep cancelled/rejected at the bottom
+                filtered = [...state.orders].sort((a, b) => {
+                    const aPending = a.status === 'Revision Requested' || a.status === 'Cancellation Requested';
+                    const bPending = b.status === 'Revision Requested' || b.status === 'Cancellation Requested';
+                    if (aPending && !bPending) return -1;
+                    if (bPending && !aPending) return 1;
+
+                    const aEnd = a.status === 'Cancelled' || a.status === 'Rejected';
+                    const bEnd = b.status === 'Cancelled' || b.status === 'Rejected';
+                    if (aEnd && !bEnd) return 1;
+                    if (bEnd && !aEnd) return -1;
+                    return new Date(b.created_at) - new Date(a.created_at);
+                });
+                document.getElementById('orderListTitle').textContent = `All Orders (${filtered.length})`;
+            } else if (status === 'Cancelled/Rejected') {
+                filtered = state.orders.filter(o => o.status === 'Cancelled' || o.status === 'Rejected');
+                document.getElementById('orderListTitle').textContent = `Cancelled / Rejected (${filtered.length})`;
+            } else {
+                filtered = state.orders.filter(o => o.status === status);
+                document.getElementById('orderListTitle').textContent = `${status} Orders (${filtered.length})`;
+            }
+
+            renderOrders(filtered);
+        }
+
+        function searchOrders(q) {
+            const query = q.toLowerCase();
+            const filtered = state.orders.filter(o =>
+                o.id.toString().includes(query) ||
+                (o.business_name || '').toLowerCase().includes(query) ||
+                (o.product_type || '').toLowerCase().includes(query)
+            );
+            renderOrders(filtered);
+        }
+
+        async function viewOrderDetails(id) {
+            try {
+                const res = await fetch(`api/get_order_details.php?id=${id}&_=${Date.now()}`);
+                const json = await res.json();
+                if (json.success) {
+                    const o = json.data;
+                    document.getElementById('detailOrderId').textContent = o.id;
+                    document.getElementById('detailClientName').textContent = o.client_name || 'N/A';
+                    document.getElementById('detailBusiness').textContent = o.business_name || 'Personal Account';
+                    document.getElementById('detailProduct').textContent = o.product_type || 'N/A';
+                    document.getElementById('detailQuantity').textContent = parseInt(o.quantity).toLocaleString();
+                    document.getElementById('detailTotal').textContent = '₱' + parseFloat(o.total_amount).toLocaleString(undefined, { minimumFractionDigits: 2 });
+                    document.getElementById('detailStatus').textContent = o.status;
+                    document.getElementById('detailDate').textContent = new Date(o.created_at).toLocaleString();
+
+                    // Show rejection/cancellation reason if applicable
+                    const statusEl = document.getElementById('detailStatus');
+                    if (o.rejection_reason && (o.status === 'Cancelled' || o.status === 'Rejected')) {
+                        statusEl.innerHTML = `${o.status} <span style="font-size:.65rem;display:block;margin-top:4px;opacity:0.8;">↩ ${o.rejection_reason}</span>`;
+                    } else {
+                        statusEl.textContent = o.status;
+                    }
+
+                    // Render Specs
+                    const specList = document.getElementById('detailSpecList');
+                    specList.innerHTML = '';
+                    if (o.specs && Array.isArray(o.specs)) {
+                        o.specs.forEach(s => {
+                            specList.innerHTML += `
+                                <div class="col-6 mb-2">
+                                    <div class="text-muted small text-capitalize">${s.spec_type}</div>
+                                    <div class="fw-bold">${s.name}</div>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        specList.innerHTML = '<div class="col-12 text-muted">No specifications recorded.</div>';
+                    }
+
+                    new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
+                } else {
+                    showToast(json.message || 'Failed to load details', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                const formData = new FormData();
+                formData.append('order_id', orderId);
+                formData.append('status', status);
+                const res = await fetch('api/update_order_status.php', { method: 'POST', body: formData });
+                const json = await res.json();
+                if (json.success) {
+                    showToast(`Order #ORD-${orderId} updated to ${status}`, 'success');
+                    loadOrders();
+                    updateDashboardData();
+                } else {
+                    showToast(json.message || 'Update failed', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        async function approveCancellation(orderId) {
+            if (!confirm('Approve this cancellation request? The client will be refunded automatically.')) return;
+            try {
+                const formData = new FormData();
+                formData.append('order_id', orderId);
+                const res = await fetch('api/approve_cancellation.php', { method: 'POST', body: formData });
+                const json = await res.json();
+                if (json.success) {
+                    showToast(json.message, 'success');
+                    loadOrders();
+                    updateDashboardData();
+                } else {
+                    showToast(json.message || 'Failed to approve cancellation', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        async function denyCancellation(orderId) {
+            const reason = prompt('Enter a reason for denying this cancellation (optional):');
+            if (reason === null) return;
+            try {
+                const formData = new FormData();
+                formData.append('order_id', orderId);
+                formData.append('status', 'Proof Pending');
+                formData.append('clear_reason', '1');
+                const res = await fetch('api/update_order_status.php', { method: 'POST', body: formData });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('Cancellation request denied. Order reverted to Proof Pending.', 'success');
+                    loadOrders();
+                    updateDashboardData();
+                } else {
+                    showToast(json.message || 'Failed to deny cancellation', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        async function loadUsers() {
+            try {
+                const res = await fetch('api/get_users.php?_=' + Date.now());
+                const json = await res.json();
+                if (json.success) {
+                    state.users = json.data;
+                    filterAndSortUsers();
+                } else {
+                    showToast(json.message || 'Failed to load users', 'danger');
+                }
+            } catch (e) { showToast('Network error loading users', 'danger'); }
+        }
+
+        function filterAndSortUsers() {
+            const roleFilter = (document.getElementById('userRoleFilter')?.value || 'all').toLowerCase();
+            const sortVal = document.getElementById('userSortSelect')?.value || 'newest';
+            const query = (document.getElementById('userSearchInput')?.value || '').toLowerCase();
+
+            let filtered = state.users.filter(u => {
+                const matchRoleFilter = roleFilter === 'all' || (u.role || '').toLowerCase() === roleFilter;
+                const matchQuery = (u.name || '').toLowerCase().includes(query) ||
+                    (u.email || '').toLowerCase().includes(query) ||
+                    (u.business_name || '').toLowerCase().includes(query) ||
+                    (u.role || '').toLowerCase().includes(query);
+                return matchRoleFilter && matchQuery;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortVal === 'newest') {
+                    return new Date(b.created_at) - new Date(a.created_at);
+                } else if (sortVal === 'oldest') {
+                    return new Date(a.created_at) - new Date(b.created_at);
+                } else if (sortVal === 'name_asc') {
+                    return (a.name || '').localeCompare(b.name || '');
+                } else if (sortVal === 'name_desc') {
+                    return (b.name || '').localeCompare(a.name || '');
+                } else if (sortVal === 'role_admin') {
+                    if (a.role === b.role) return (a.name || '').localeCompare(b.name || '');
+                    return (a.role || '').toLowerCase() === 'admin' ? -1 : 1;
+                } else if (sortVal === 'role_client') {
+                    if (a.role === b.role) return (a.name || '').localeCompare(b.name || '');
+                    return (a.role || '').toLowerCase() === 'client' ? -1 : 1;
+                }
+                return 0;
+            });
+
+            renderUsers(filtered);
+            document.getElementById('selectAllUsers').checked = false;
+            updateBulkDeleteBtn();
+        }
+
+        function renderUsers(data = state.users) {
+            const planColors = { 'Pro': 'bg-info', 'Premium': 'bg-primary', 'Premium+': 'bg-danger' };
+            const tbody = document.querySelector('#usersTable tbody');
+            tbody.innerHTML = data.map(u => {
+                const plan = u.subscription_plan || '—';
+                const planBadge = plan !== '—'
+                    ? `<span class="badge ${planColors[plan] || 'bg-secondary'} text-uppercase" style="font-size:.62rem;">${plan}</span>`
+                    : `<span class="text-muted small">—</span>`;
+                return `
+                <tr>
+                    <td><input type="checkbox" class="user-select-checkbox" value="${u.id}" onchange="updateBulkDeleteBtn()"></td>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold" style="width:40px; height:40px; flex-shrink:0;">
+                                ${u.name ? u.name[0].toUpperCase() : 'U'}
+                            </div>
+                            <div>
+                                <div class="fw-bold">${u.name}</div>
+                                <div class="text-muted small">${u.email}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${u.business_name || '-'}</td>
+                    <td><span class="badge bg-primary-subtle text-primary text-uppercase" style="font-size: .65rem;">${u.role}</span></td>
+                    <td>${u.role === 'client' ? planBadge : '<span class="text-muted small">N/A</span>'}</td>
+                    <td><span class="badge-status ${(u.status || '').toLowerCase() === 'active' ? 'badge-success' : 'badge-danger'}">${u.status}</span></td>
+                    <td class="text-muted small">${new Date(u.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-sm btn-light" onclick="openUserEditModal(${u.id})"><i class="bi bi-pencil-square"></i></button>
+                            <button class="btn btn-sm btn-light text-danger" onclick="deleteUser(${u.id})"><i class="bi bi-trash3"></i></button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('') || '<tr><td colspan="8" class="text-center p-4 text-muted">No users found.</td></tr>';
+        }
+
+        function openUserEditModal(id) {
+            const u = state.users.find(x => x.id == id);
+            if (!u) return;
+            document.getElementById('editUserId').value = u.id;
+            document.getElementById('editUserName').value = u.name;
+            document.getElementById('editUserRole').value = u.role;
+            document.getElementById('editUserStatus').value = u.status;
+
+            // Plan field — only show for clients
+            const planRow = document.getElementById('editPlanRow');
+            const planSel = document.getElementById('editUserPlan');
+            if (u.role === 'client') {
+                planRow.style.display = 'block';
+                planSel.value = u.subscription_plan || '';
+            } else {
+                planRow.style.display = 'none';
+                planSel.value = '';
+            }
+
+            new bootstrap.Modal(document.getElementById('userEditModal')).show();
+        }
+
+        function searchUsers(q) {
+            const input = document.getElementById('userSearchInput');
+            if (input) input.value = q;
+            filterAndSortUsers();
+        }
+
+        async function handleUserUpdate(e) {
+            e.preventDefault();
+            const id = document.getElementById('editUserId').value;
+            const formData = new FormData();
+            formData.append('id', id);
+            formData.append('name', document.getElementById('editUserName').value);
+            formData.append('role', document.getElementById('editUserRole').value);
+            formData.append('status', document.getElementById('editUserStatus').value);
+
+            const plan = document.getElementById('editUserPlan').value;
+            if (plan) formData.append('subscription_plan', plan);
+
+            try {
+                const res = await fetch('api/update_user.php', { method: 'POST', body: formData });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('User updated successfully', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('userEditModal')).hide();
+                    loadUsers();
+                    loadSubscriptions();
+                } else {
+                    showToast(json.message || 'Update failed', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        async function deleteUser(id) {
+            if (!confirm('Are you sure you want to delete this user? This may affect associated orders.')) return;
+            try {
+                const res = await fetch(`api/delete_user.php?id=${id}`, { method: 'DELETE' });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('User deleted successfully', 'success');
+                    loadUsers();
+                } else {
+                    showToast(json.message || 'Delete failed', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        // ── Bulk user selection & delete ──
+        function toggleSelectAll(masterCheckbox) {
+            document.querySelectorAll('.user-select-checkbox').forEach(cb => cb.checked = masterCheckbox.checked);
+            updateBulkDeleteBtn();
+        }
+
+        function updateBulkDeleteBtn() {
+            const checked = document.querySelectorAll('.user-select-checkbox:checked');
+            const btn = document.getElementById('bulkDeleteBtn');
+            const count = document.getElementById('bulkDeleteCount');
+            if (checked.length > 0) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = '';
+                btn.classList.remove('btn-outline-danger');
+                btn.classList.add('btn-danger');
+                count.textContent = checked.length;
+            } else {
+                btn.disabled = true;
+                btn.style.opacity = '0.4';
+                btn.style.pointerEvents = 'none';
+                btn.classList.remove('btn-danger');
+                btn.classList.add('btn-outline-danger');
+                count.textContent = '0';
+            }
+        }
+
+        async function deleteSelectedUsers() {
+            const checked = document.querySelectorAll('.user-select-checkbox:checked');
+            if (!checked.length) return;
+            const ids = Array.from(checked).map(cb => parseInt(cb.value));
+            if (!confirm(`Are you sure you want to delete ${ids.length} selected user(s)? This action cannot be undone.`)) return;
+            try {
+                const res = await fetch('api/bulk_delete_users.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    showToast(json.message, 'success');
+                    loadUsers();
+                } else {
+                    showToast(json.message || 'Bulk delete failed', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        function viewUserProfile(id) {
+            const u = state.users.find(x => x.id == id);
+            if (!u) return;
+            document.getElementById('profileAvatar').textContent = u.name[0];
+            document.getElementById('profileName').textContent = u.name;
+            document.getElementById('profileEmail').textContent = u.email;
+            document.getElementById('profileRole').textContent = u.role;
+            document.getElementById('profileStatus').textContent = u.status;
+            document.getElementById('profileBusiness').textContent = u.business_name || 'Personal Account';
+            document.getElementById('profileJoined').textContent = new Date(u.created_at).toLocaleDateString();
+        }
+
+        async function loadSubscriptions() {
+            try {
+                const res = await fetch('api/get_subscriptions.php?_=' + Date.now());
+                const json = await res.json();
+                if (json.success) {
+                    state.subscriptions = json.data;
+                    renderSubscriptions();
+                } else {
+                    showToast(json.message || 'Failed to load subscriptions', 'danger');
+                }
+            } catch (e) { showToast('Network error loading subscriptions', 'danger'); }
+        }
+
+        function renderSubscriptions(data = state.subscriptions) {
+            const planColors = { 'Pro': 'bg-info', 'Premium': 'bg-primary', 'Premium+': 'bg-danger' };
+            const planMap = { 'pro': 'Pro', 'premium': 'Premium', 'premium+': 'Premium+' };
+            const tbody = document.querySelector('#subsTable tbody');
+            tbody.innerHTML = data.map(s => {
+                const rawPlan = s.active_plan || s.subscription_plan || '';
+                const plan = planMap[rawPlan.toLowerCase()] || rawPlan || '—';
+                const planBadge = plan !== '—'
+                    ? `<span class="badge ${planColors[plan] || 'bg-secondary'} text-uppercase" style="font-size:.62rem;">${plan}</span>`
+                    : `<span class="text-muted small">No Plan</span>`;
+                return `
+                <tr>
+                    <td class="fw-bold">${s.name}</td>
+                    <td>${s.email}</td>
+                    <td>${s.business_name || 'N/A'}</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            ${planBadge}
+                            <select class="form-select form-select-sm" style="width:110px; font-size:.72rem;"
+                                onchange="adminChangePlan(${s.user_id}, this.value, this)">
+                                <option value="">Change…</option>
+                                <option value="Pro" ${plan === 'Pro' ? 'selected' : ''}>Pro</option>
+                                <option value="Premium" ${plan === 'Premium' ? 'selected' : ''}>Premium</option>
+                                <option value="Premium+" ${plan === 'Premium+' ? 'selected' : ''}>Premium+</option>
+                            </select>
+                        </div>
+                    </td>
+                    <td style="min-width:140px;">
+                        ${s.monthly_limit !== null && s.monthly_limit !== undefined
+                            ? `<div style="font-size:.72rem;">
+                                <span style="font-weight:600;">₱${Number(s.monthly_used || 0).toLocaleString()}</span>
+                                <span style="color:var(--muted);"> / ₱${Number(s.monthly_limit).toLocaleString()}</span>
+                               </div>
+                               <div style="height:4px;background:#e8ecf4;border-radius:2px;margin-top:3px;overflow:hidden;">
+                                   <div style="height:100%;width:${Math.min(100, (s.monthly_used / s.monthly_limit) * 100)}%;background:${(s.monthly_used / s.monthly_limit) > 0.8 ? '#f5365c' : '#2dce89'};border-radius:2px;transition:width .3s;"></div>
+                               </div>`
+                            : `<span class="text-muted small">Unlimited</span>`
+                        }
+                    </td>
+                    <td>
+                        <span class="badge-status ${(s.sub_status || '').toLowerCase() === 'active' ? 'badge-success' :
+                        (s.sub_status || '').toLowerCase() === 'suspended' ? 'badge-danger' : 'badge-warning'}">
+                            ${s.sub_status || 'Active'}
+                        </span>
+                    </td>
+                    <td>${s.renews_on ? new Date(s.renews_on).toLocaleDateString() : '-'}</td>
+                    <td>
+                        <button class="btn btn-sm ${(s.sub_status || '').toLowerCase() === 'suspended' ? 'btn-success' : 'btn-outline-danger'} px-3"
+                                onclick="toggleUserAccountStatus(${s.user_id}, '${s.sub_status}')">
+                            ${(s.sub_status || '').toLowerCase() === 'suspended' ? 'Activate' : 'Suspend'}
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('') || '<tr><td colspan="8" class="text-center p-4 text-muted">No matching subscriptions.</td></tr>';
+        }
+
+        async function adminChangePlan(userId, newPlan, selectEl) {
+            if (!newPlan) return;
+            const allowed = ['Pro', 'Premium', 'Premium+'];
+            if (!allowed.includes(newPlan)) return;
+
+            try {
+                const res = await fetch('api/update_subscription.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId, plan: newPlan })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    showToast(`Plan updated to ${newPlan}`, 'success');
+                    // Update local state
+                    const sub = state.subscriptions.find(s => s.user_id == userId);
+                    if (sub) sub.active_plan = newPlan;
+                    const user = state.users.find(u => u.id == userId);
+                    if (user) user.subscription_plan = newPlan;
+                    loadSubscriptions();
+                } else {
+                    showToast(json.message || 'Failed to update plan', 'danger');
+                    selectEl.value = '';
+                }
+            } catch (e) {
+                showToast('Network error', 'danger');
+                selectEl.value = '';
+            }
+        }
+
+        function searchSubscriptions(q) {
+            const query = q.toLowerCase();
+            const filtered = state.subscriptions.filter(s =>
+                (s.name || '').toLowerCase().includes(query) ||
+                (s.business_name || '').toLowerCase().includes(query) ||
+                (s.email || '').toLowerCase().includes(query)
+            );
+            renderSubscriptions(filtered);
+        }
+
+        async function toggleUserAccountStatus(id, currentStatus) {
+            const newStatus = (currentStatus || '').toLowerCase() === 'suspended' ? 'active' : 'suspended';
+            const action = newStatus === 'suspended' ? 'suspend' : 'activate';
+
+            if (!confirm(`Are you sure you want to ${action} this user account?`)) return;
+
+            const formData = new FormData();
+            formData.append('id', id);
+            formData.append('status', newStatus);
+
+            try {
+                const res = await fetch('api/toggle_user_status.php', { method: 'POST', body: formData });
+                const json = await res.json();
+                if (json.success) {
+                    showToast(`User account ${newStatus} successfully`, 'success');
+                    loadSubscriptions(); // Refresh table
+                } else {
+                    showToast(json.message, 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        // Cache for specs to reduce database calls
+        let specsCache = null;
+        let specsCacheTime = 0;
+        const SPECS_CACHE_DURATION = 300000; // 5 minutes
+
+        async function loadSpecs() {
+            // Check cache first
+            const now = Date.now();
+            if (specsCache && (now - specsCacheTime) < SPECS_CACHE_DURATION) {
+                state.specs = specsCache;
+                renderSpecs();
+                return;
+            }
+
+            try {
+                const res = await fetch('api/specs.php');
+                const json = await res.json();
+                if (json.success) {
+                    state.specs = json.data;
+                    specsCache = json.data;
+                    specsCacheTime = now;
+                    renderSpecs();
+                }
+            } catch (e) { showToast('Failed to load specifications', 'danger'); }
+        }
+
+        function renderSpecs() {
+            const tbody = document.querySelector('#specsTable tbody');
+            if (!state.specs || !state.specs.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center p-4 text-muted">No specifications found.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = state.specs.map(s => `
+                <tr>
+                    <td class="text-capitalize small fw-bold">${s.spec_type}</td>
+                    <td class="fw-bold">${s.name}</td>
+                    <td class="fw-bold">₱${parseFloat(s.price_modifier).toFixed(2)}</td>
+                    <td><span class="badge-status ${s.is_active == 1 ? 'badge-success' : 'badge-danger'}">${s.is_active == 1 ? 'Active' : 'Inactive'}</span></td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-light action-btn" onclick="openSpecModal(${s.id})" title="Edit Status"><i class="bi bi-pencil"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openSpecModal(id = null) {
+            const modal = new bootstrap.Modal(document.getElementById('specModal'));
+            const form = document.getElementById('specForm');
+            form.reset();
+            document.getElementById('specId').value = id || '';
+            document.getElementById('specModalTitle').textContent = 'Update Specification Status';
+
+            if (id) {
+                const s = state.specs.find(x => x.id == id);
+                if (s) {
+                    document.getElementById('specType').value = s.spec_type;
+                    document.getElementById('specName').value = s.name;
+                    document.getElementById('specPrice').value = s.price_modifier;
+                    document.getElementById('specActive').value = s.is_active;
+
+                    document.getElementById('displaySpecName').textContent = s.name;
+                    const typeLabels = { paper: 'Material (Paper)', finish: 'Finishing', size: 'Size' };
+                    document.getElementById('displaySpecType').textContent = typeLabels[s.spec_type] || s.spec_type;
+                    document.getElementById('displaySpecPrice').textContent = s.spec_type === 'finish' ? `₱${parseFloat(s.price_modifier).toFixed(2)} Setup` : `${parseFloat(s.price_modifier).toFixed(2)}x Multiplier`;
+                }
+            }
+            modal.show();
+        }
+
+        async function handleSpecSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('specId').value;
+            const method = id ? 'PUT' : 'POST';
+            const body = new URLSearchParams();
+            body.append('id', id);
+            body.append('spec_type', document.getElementById('specType').value);
+            body.append('name', document.getElementById('specName').value);
+            body.append('price_modifier', document.getElementById('specPrice').value);
+            body.append('is_active', document.getElementById('specActive').value);
+
+            try {
+                const res = await fetch('api/specs.php', { method, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('Specification saved successfully', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('specModal')).hide();
+                    loadSpecs();
+                } else {
+                    showToast(json.message || 'Failed to save', 'danger');
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        async function deleteSpec(id, type) {
+            if (!confirm('Are you sure you want to delete this?')) return;
+            try {
+                const body = new URLSearchParams();
+                body.append('id', id);
+                body.append('spec_type', type);
+                const res = await fetch('api/specs.php', { method: 'DELETE', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('Deleted successfully', 'success');
+                    loadSpecs();
+                }
+            } catch (e) { showToast('Network error', 'danger'); }
+        }
+
+        // Helpers
+        function getProgress(status) {
+            return {
+                'Proof Pending': 5,
+                'Proof Pending Review': 10,
+                'Prepress': 20,
+                'Printing': 40,
+                'Finishing': 60,
+                'Shipping': 80,
+                'Delivered': 100,
+                'Cancelled': 0,
+                'Rejected': 0,
+                'Reprint': 0
+            }[status] || 0;
+        }
+
+        function getStatusColor(status) {
+            return {
+                'Proof Pending': '#fb6340',
+                'Proof Pending Review': '#1d8cf8',
+                'Prepress': '#1171ef',
+                'Printing': '#7c4dff',
+                'Finishing': '#8c09ff',
+                'Shipping': '#2dce89',
+                'Delivered': '#2dce89',
+                'Reprint': '#f5365c',
+                'Revision Requested': '#ffc107',
+                'Cancellation Requested': '#ffc107',
+                'Cancelled': '#6c757d',
+                'Rejected': '#c82333'
+            }[status] || '#8898aa';
+        }
+
+        function timeAgo(date) {
+            const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+            if (seconds < 60) return 'just now';
+            const intervals = { 'yr': 31536000, 'mo': 2592000, 'd': 86400, 'h': 3600, 'm': 60 };
+            for (let [suffix, val] of Object.entries(intervals)) {
+                const count = Math.floor(seconds / val);
+                if (count > 0) return `${count}${suffix} ago`;
+            }
+            return 'just now';
+        }
+
+        // ── ADMIN PROOF UPLOAD HANDLERS ──────────────────
+        function openAdminProofUploadModal(orderId) {
+            const o = state.orders.find(x => x.id == orderId);
+            if (!o) return;
+
+            document.getElementById('adminProofOrderId').value = o.id;
+            document.getElementById('adminProofOrderNum').textContent = o.order_number || ('PPR-' + String(o.id).padStart(3, '0'));
+            document.getElementById('adminProofClientName').textContent = o.business_name || o.client_name || 'Client';
+            document.getElementById('adminProofProduct').textContent = o.product_type || 'Custom';
+            document.getElementById('adminProofQty').textContent = parseInt(o.quantity).toLocaleString();
+
+            document.getElementById('adminProofFileInput').value = '';
+
+            const modal = new bootstrap.Modal(document.getElementById('adminProofModal'));
+            modal.show();
+        }
+
+        async function handleAdminProofUpload(e) {
+            e.preventDefault();
+            const orderId = document.getElementById('adminProofOrderId').value;
+            const fileInput = document.getElementById('adminProofFileInput');
+
+            if (!orderId || !fileInput.files.length) {
+                showToast('Please select a proof file.', 'warning');
+                return;
+            }
+
+            const submitBtn = document.getElementById('adminProofSubmitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Uploading...';
+
+            const formData = new FormData();
+            formData.append('order_id', orderId);
+            formData.append('proof_file', fileInput.files[0]);
+
+            try {
+                const res = await fetch('api/upload_proof.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('Print proof uploaded successfully!', 'success');
+
+                    const modalEl = document.getElementById('adminProofModal');
+                    const modalInst = bootstrap.Modal.getInstance(modalEl);
+                    if (modalInst) modalInst.hide();
+
+                    loadOrders();
+                    updateDashboardData();
+                } else {
+                    showToast(json.message || 'Failed to upload proof', 'danger');
+                }
+            } catch (e) {
+                showToast('Network error during proof upload.', 'danger');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Upload Proof';
+            }
+        }
+
+        // ══════════════════════════════════════════════════════
+        //  ADMIN REJECT / CANCEL ORDER
+        // ══════════════════════════════════════════════════════
+        function openAdminRejectModal(orderId, orderNum) {
+            document.getElementById('adminRejectOrderId').value = orderId;
+            document.getElementById('adminRejectOrderNum').textContent = '#' + orderNum;
+            document.getElementById('adminRejectReasonSelect').value = '';
+            document.getElementById('adminRejectReasonText').value = '';
+            document.getElementById('adminRejectReasonText').style.display = 'none';
+            new bootstrap.Modal(document.getElementById('adminRejectModal')).show();
+        }
+
+        function handleAdminRejectSelect(sel) {
+            const textarea = document.getElementById('adminRejectReasonText');
+            textarea.style.display = sel.value === 'Other' ? 'block' : 'none';
+            if (sel.value !== 'Other') textarea.value = '';
+        }
+
+        async function submitAdminReject() {
+            const orderId = document.getElementById('adminRejectOrderId').value;
+            const select = document.getElementById('adminRejectReasonSelect');
+            const textarea = document.getElementById('adminRejectReasonText');
+
+            let reason = select.value;
+            if (reason === 'Other') reason = textarea.value.trim();
+            if (!reason) { showToast('Please select or enter a rejection reason.', 'danger'); return; }
+
+            const formData = new FormData();
+            formData.append('order_id', orderId);
+            formData.append('rejection_reason', reason);
+
+            try {
+                const res = await fetch('api/reject_order.php', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    bootstrap.Modal.getInstance(document.getElementById('adminRejectModal')).hide();
+                    showToast(data.message || 'Order cancelled and client refunded.', 'success');
+                    loadOrders();
+                    updateDashboardData();
+                } else {
+                    showToast(data.message || 'Failed to reject order.', 'danger');
+                }
+            } catch (e) {
+                showToast('Network error.', 'danger');
+            }
+        }
+
+        // ══════════════════════════════════════════════════════
+        //  ANALYTICS FUNCTIONS
+        // ══════════════════════════════════════════════════════
+        let analyticsCharts = { pie: null, bar: null };
+
+        async function loadAnalytics(range = 'month') {
+            document.querySelectorAll('[id^="aFilter-"]').forEach(b => b.className = 'btn btn-sm btn-light');
+            const activeBtn = document.getElementById('aFilter-' + range);
+            if (activeBtn) activeBtn.className = 'btn btn-sm btn-primary';
+
+            try {
+                const res = await fetch('api/get_analytics.php?range=' + range + '&_=' + Date.now());
+                const json = await res.json();
+                if (!json.success) { showToast('Failed to load analytics', 'danger'); return; }
+                const d = json.data;
+
+                document.getElementById('aKpiOrders').textContent = parseInt(d.kpis.total_orders).toLocaleString();
+                document.getElementById('aKpiRevenue').textContent = '₱' + parseFloat(d.kpis.total_revenue).toLocaleString(undefined, { minimumFractionDigits: 2 });
+                document.getElementById('aKpiProofs').textContent = d.kpis.pending_proofs;
+                document.getElementById('aKpiClients').textContent = d.kpis.active_clients;
+
+                const pieCtx = document.getElementById('categoryPieChart');
+                if (pieCtx) {
+                    if (analyticsCharts.pie) analyticsCharts.pie.destroy();
+                    const pieColors = ['#1d8cf8', '#2dce89', '#fb6340', '#7c4dff', '#f5365c', '#11cdef', '#ffd600'];
+                    analyticsCharts.pie = new Chart(pieCtx.getContext('2d'), {
+                        type: 'doughnut',
+                        data: { labels: d.by_product.map(r => r.product_type || 'Unknown'), datasets: [{ data: d.by_product.map(r => parseInt(r.count)), backgroundColor: pieColors, borderWidth: 2, borderColor: '#fff' }] },
+                        options: { maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { size: 11 } } } } }
+                    });
+                }
+
+                const barCtx = document.getElementById('monthlyRevenueChart');
+                if (barCtx) {
+                    if (analyticsCharts.bar) analyticsCharts.bar.destroy();
+                    analyticsCharts.bar = new Chart(barCtx.getContext('2d'), {
+                        type: 'bar',
+                        data: { labels: d.monthly_revenue.map(r => r.label), datasets: [{ label: 'Revenue (₱)', data: d.monthly_revenue.map(r => parseFloat(r.value) || 0), backgroundColor: 'rgba(29,140,248,0.8)', borderRadius: 6 }] },
+                        options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: v => '₱' + v.toLocaleString() } }, x: { grid: { display: false } } } }
+                    });
+                }
+            } catch (e) {
+                console.error('Analytics error:', e);
+                showToast('Failed to load analytics', 'danger');
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
