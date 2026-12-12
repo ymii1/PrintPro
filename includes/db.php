@@ -23,12 +23,14 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (\PDOException $e) {
+    error_log('PrintPro DB connection error: ' . $e->getMessage());
+    http_response_code(500);
     // Fail gracefully with a JSON error for API calls
     if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/api/') !== false) {
         header('Content-Type: application/json');
-        echo json_encode(['success' => false, 'message' => 'Database connection failed: ' . $e->getMessage()]);
+        echo json_encode(['success' => false, 'message' => 'Database connection failed. Please try again later.']);
     } else {
-        die("Critical System Error: Unable to connect to database: " . $e->getMessage());
+        echo 'Service temporarily unavailable. Please try again later.';
     }
     exit;
 }

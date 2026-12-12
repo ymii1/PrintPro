@@ -1,12 +1,10 @@
-// Global API Path Helper for Live Server (Port 5500)
+// Resolve API paths relative to current host (with optional override via window.PRINTPRO_API_BASE)
 function getApiUrl(path) {
-    const isLiveServer = window.location.port === '5500';
-    // Clean up relative path markers for absolute URL construction
     const cleanPath = path.replace(/^\.\.\//, '').replace(/^\.\//, '');
-    if (isLiveServer) {
-        return 'http://localhost/printpro/' + cleanPath;
+    if (window.PRINTPRO_API_BASE) {
+        return window.PRINTPRO_API_BASE.replace(/\/$/, '') + '/' + cleanPath;
     }
-    return path;
+    return cleanPath;
 }
 
 // ══════════════════════════════════════════════════

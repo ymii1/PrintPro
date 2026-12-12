@@ -5,6 +5,15 @@
 //  tbl_materials, tbl_sizes, tbl_finishes
 // ─────────────────────────────────────────────────────────────
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/auth.php';
+
+// Restrict database seeding to CLI or authenticated administrators
+if (PHP_SAPI !== 'cli' && !is_admin()) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['success' => false, 'message' => 'Forbidden: administrator access required.']);
+    exit;
+}
 
 try {
 
@@ -33,10 +42,13 @@ try {
         'posters' => [8500, 35000, 110000, 450000, 800000],
         'mailers' => [1500, 3000, 6500, 18000, 30000]
     ];
+    $pidStmt = $pdo->prepare("SELECT id FROM tbl_products WHERE slug = ?");
+    $priceStmt = $pdo->prepare("INSERT INTO tbl_base_prices (product_id, min_qty, base_price) VALUES (?, ?, ?)");
     foreach ($priceMap as $slug => $prices) {
-        $pid = $pdo->query("SELECT id FROM tbl_products WHERE slug='$slug'")->fetchColumn();
+        $pidStmt->execute([$slug]);
+        $pid = $pidStmt->fetchColumn();
         for ($i = 0; $i < count($tiers); $i++) {
-            $pdo->prepare("INSERT INTO tbl_base_prices (product_id, min_qty, base_price) VALUES (?, ?, ?)")->execute([$pid, $tiers[$i], $prices[$i]]);
+            $priceStmt->execute([$pid, $tiers[$i], $prices[$i]]);
         }
     }
 
@@ -110,5 +122,7 @@ try {
     echo "<a href='../client_dashboard.html'>Return to Dashboard</a>";
 
 } catch (PDOException $e) {
-    die("Database Error: " . $e->getMessage());
+    error_log('PrintPro migrate_pricing error: ' . $e->getMessage());
+    http_response_code(500);
+    echo 'Database seeding failed. Check server error logs for details.';
 }
